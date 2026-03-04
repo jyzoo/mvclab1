@@ -1,0 +1,15 @@
+﻿@{
+    ViewData["Title"] = ViewData["Title"];
+}
+
+<h1>@ViewBag.Name</h1>
+
+<div class="card p-3">
+    <p><strong>ID:</strong> @ViewBag.DishId</p>
+    <p><strong>Цена:</strong> @ViewBag.Price ₽</p>
+    <p><strong>Описание:</strong> @ViewBag.Description</p>
+</div>
+
+<hr />
+
+<a href="/restaurant/menu" class="btn btn-secondary">← Назад к меню</a>

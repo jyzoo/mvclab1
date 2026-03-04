@@ -1,0 +1,38 @@
+﻿@model MvcLab1.Models.Car
+
+@{
+    ViewData["Title"] = "Удаление автомобиля";
+}
+
+<h1>Удаление автомобиля</h1>
+
+<div class="alert alert-danger">
+    Вы уверены, что хотите удалить этот автомобиль?
+</div>
+
+<hr />
+
+<dl class="row">
+
+    <dt class="col-sm-3">Марка</dt>
+    <dd class="col-sm-9">@Model.Brand</dd>
+
+    <dt class="col-sm-3">Модель</dt>
+    <dd class="col-sm-9">@Model.Model</dd>
+
+    <dt class="col-sm-3">Год</dt>
+    <dd class="col-sm-9">@Model.Year</dd>
+
+    <dt class="col-sm-3">Цена</dt>
+    <dd class="col-sm-9">@Model.Price</dd>
+
+</dl>
+
+<form asp-action="Delete">
+
+    <input type="hidden" asp-for="Id" />
+
+    <input type="submit" value="Удалить" class="btn btn-danger" />
+    <a asp-action="Index" class="btn btn-secondary">Отмена</a>
+
+</form>

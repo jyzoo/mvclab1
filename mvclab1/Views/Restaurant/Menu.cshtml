@@ -1,0 +1,18 @@
+﻿@{
+    ViewData["Title"] = "Меню ресторана";
+}
+
+<h1>Меню ресторана</h1>
+
+<ul>
+    @foreach (var category in ViewBag.Categories)
+    {
+        <li>@category</li>
+    }
+</ul>
+
+<hr />
+
+<a href="/restaurant/dish/1" class="btn btn-primary">Блюдо 1</a>
+<a href="/restaurant/dish/2" class="btn btn-secondary">Блюдо 2</a>
+<a href="/restaurant/booking" class="btn btn-success">Забронировать столик</a>
