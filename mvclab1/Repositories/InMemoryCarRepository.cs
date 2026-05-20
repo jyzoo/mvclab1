@@ -21,7 +21,7 @@ namespace MvcLab1.Repositories
                 Model = "Camry",
                 Year = 2020,
                 Price = 2500000,
-                EngineVolume = 2.5,
+                EngineVolume = 2.5m,
                 Color = "Black",
                 IsAvailable = true
             });
@@ -32,7 +32,7 @@ namespace MvcLab1.Repositories
                 Model = "X5",
                 Year = 2022,
                 Price = 6500000,
-                EngineVolume = 3.0,
+                EngineVolume = 3.0m,
                 Color = "White",
                 IsAvailable = true
             });
@@ -43,7 +43,7 @@ namespace MvcLab1.Repositories
                 Model = "Vesta",
                 Year = 2021,
                 Price = 1200000,
-                EngineVolume = 1.6,
+                EngineVolume = 1.6m,
                 Color = "Red",
                 IsAvailable = false
             });

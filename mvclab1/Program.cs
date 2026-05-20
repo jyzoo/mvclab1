@@ -1,15 +1,30 @@
+using Microsoft.EntityFrameworkCore;
+using MvcLab1.Data;
 using MvcLab1.Repositories;
 var builder = WebApplication.CreateBuilder(args);
-
-
-// Add services to the container.
+// Добавление MVC
 builder.Services.AddControllersWithViews();
+// РЕГИСТРАЦИЯ КОНТЕКСТА БАЗЫ ДАННЫХ
+builder.Services.AddDbContext<AppDbContext>(options =>
 
-builder.Services.AddScoped<IProductRepository, InMemoryProductRepository>();
+options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"))
+ .LogTo(Console.WriteLine, LogLevel.Information) // Логирование SQL
+ .EnableSensitiveDataLogging() // Показывать параметры
+);
+// Регистрация репозитория (пока оставляем InMemory, потом заменим)
+builder.Services.AddScoped<IProductRepository, EfProductRepository>();
 
-builder.Services.AddScoped<ICarRepository, InMemoryCarRepository>();
+builder.Services.AddScoped<ICarRepository, EfCarRepository>();
 
 var app = builder.Build();
+
+using (var scope = app.Services.CreateScope())
+{
+    var dbContext =
+        scope.ServiceProvider.GetRequiredService<AppDbContext>();
+
+    await SeedData.InitializeAsync(dbContext);
+}
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())

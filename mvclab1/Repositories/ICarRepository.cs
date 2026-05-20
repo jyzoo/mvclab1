@@ -13,7 +13,5 @@ namespace MvcLab1.Repositories
         void Update(Car car);
 
         void Delete(int id);
-
-        IEnumerable<Car> GetAvailable();
     }
 }
