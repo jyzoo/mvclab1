@@ -85,5 +85,100 @@ namespace MvcLab1.Controllers
 
             return RedirectToAction(nameof(Index));
         }
+        // ================= LINQ =================
+
+        // GET: /Cars/ByPrice
+        public IActionResult ByPrice(
+            decimal min = 0,
+            decimal max = 10000000)
+        {
+            var cars =
+                _repository.GetCarsByPriceRange(
+                    min,
+                    max);
+
+            return View(cars);
+        }
+
+        // GET: /Cars/TopExpensive
+        public IActionResult TopExpensive(
+            int count = 5)
+        {
+            var cars =
+                _repository.GetTopExpensiveCars(count);
+
+            return View(cars);
+        }
+
+        // GET: /Cars/Search
+        public IActionResult Search(string term)
+        {
+            if (string.IsNullOrWhiteSpace(term))
+            {
+                return RedirectToAction(nameof(Index));
+            }
+
+            var cars =
+                _repository.SearchCars(term);
+
+            return View(cars);
+        }
+
+        // GET: /Cars/Statistics
+        public IActionResult Statistics()
+        {
+            var cars = _repository.GetAll();
+
+            var stats =
+                new CarsStatisticsViewModel
+                {
+                    AveragePrice =
+                        _repository.GetAveragePrice(),
+
+                    Brands = cars
+                        .GroupBy(c => c.Brand)
+                        .Select(g =>
+                            new CarBrandStatViewModel
+                            {
+                                Brand = g.Key,
+
+                                Count = g.Count(),
+
+                                AveragePrice =
+                                    g.Average(c => c.Price)
+                            })
+                };
+
+            return View(stats);
+        }
+
+        // GET: /Cars/GroupedByBrand
+        public IActionResult GroupedByBrand()
+        {
+            var cars = _repository.GetAll();
+
+            return View(cars);
+        }
+
+        // GET: /Cars/Paginated
+        public IActionResult Paginated(
+            int page = 1,
+            int pageSize = 5)
+        {
+            var cars =
+                _repository.GetCarsWithPagination(
+                    page,
+                    pageSize);
+
+            var totalPages =
+                _repository.GetTotalPages(pageSize);
+
+            ViewBag.CurrentPage = page;
+
+            ViewBag.TotalPages = totalPages;
+
+            return View(cars);
+        }
     }
+
 }

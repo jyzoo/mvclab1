@@ -1,0 +1,19 @@
+﻿@using MvcLab1.Models
+@model IEnumerable<Car>
+
+@{
+    var grouped =
+        Model.GroupBy(c => c.Brand);
+}
+
+<h1>Группировка по маркам</h1>
+
+@foreach (var group in grouped)
+{
+    <h3>@group.Key</h3>
+
+    @foreach (var car in group)
+    {
+        <p>@car.Model</p>
+    }
+}

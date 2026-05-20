@@ -33,6 +33,158 @@
                                 Автомобили
                             </a>
                         </li>
+                        <li class="nav-item dropdown">
+                        <li class="nav-item dropdown">
+
+                            <a class="nav-link dropdown-toggle text-dark"
+                               href="#"
+                               id="linqDropdown"
+                               role="button"
+                               data-bs-toggle="dropdown"
+                               aria-expanded="false">
+
+                                LINQ-запросы
+                            </a>
+
+                            <ul class="dropdown-menu"
+                                aria-labelledby="linqDropdown">
+
+                                <li>
+                                    <a class="dropdown-item"
+                                       asp-controller="Products"
+                                       asp-action="ByPrice">
+
+                                        Фильтр по цене
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a class="dropdown-item"
+                                       asp-controller="Products"
+                                       asp-action="TopExpensive">
+
+                                        Топ дорогих
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a class="dropdown-item"
+                                       asp-controller="Products"
+                                       asp-action="Search">
+
+                                        Поиск
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a class="dropdown-item"
+                                       asp-controller="Products"
+                                       asp-action="Statistics">
+
+                                        Статистика
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a class="dropdown-item"
+                                       asp-controller="Products"
+                                       asp-action="GroupedByCategory">
+
+                                        По категориям
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a class="dropdown-item"
+                                       asp-controller="Products"
+                                       asp-action="Paginated">
+
+                                        Пагинация
+                                    </a>
+                                </li>
+
+                            </ul>
+                        </li>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" asp-controller="Products" aspaction="ByPrice">Фильтр по цене</a></li>
+                                <li><a class="dropdown-item" asp-controller="Products" aspaction="TopExpensive">Топ дорогих</a></li>
+                                <li><a class="dropdown-item" asp-controller="Products" aspaction="Search">Поиск</a></li>
+                                <li><a class="dropdown-item" asp-controller="Products" aspaction="GroupedByCategory">По категориям</a></li>
+                                <li><a class="dropdown-item" asp-controller="Products" aspaction="Statistics">Статистика</a></li>
+                                <li><a class="dropdown-item" asp-controller="Products" aspaction="Paginated">Пагинация</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+
+                            <a class="nav-link dropdown-toggle text-dark"
+                               href="#"
+                               id="carsDropdown"
+                               role="button"
+                               data-bs-toggle="dropdown"
+                               aria-expanded="false">
+
+                                LINQ Cars
+                            </a>
+
+                            <ul class="dropdown-menu"
+                                aria-labelledby="carsDropdown">
+
+                                <li>
+                                    <a class="dropdown-item"
+                                       asp-controller="Cars"
+                                       asp-action="ByPrice">
+
+                                        Фильтр по цене
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a class="dropdown-item"
+                                       asp-controller="Cars"
+                                       asp-action="TopExpensive">
+
+                                        Топ дорогих
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a class="dropdown-item"
+                                       asp-controller="Cars"
+                                       asp-action="Search">
+
+                                        Поиск
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a class="dropdown-item"
+                                       asp-controller="Cars"
+                                       asp-action="Statistics">
+
+                                        Статистика
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a class="dropdown-item"
+                                       asp-controller="Cars"
+                                       asp-action="GroupedByBrand">
+
+                                        По маркам
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a class="dropdown-item"
+                                       asp-controller="Cars"
+                                       asp-action="Paginated">
+
+                                        Пагинация
+                                    </a>
+                                </li>
+
+                            </ul>
+                        </li>
                     </ul>
                 </div>
             </div>

@@ -102,7 +102,135 @@ namespace MvcLab1.Controllers
         public IActionResult InStock()
         {
             var products = _repository.GetInStock();
+
             return View("Index", products);
         }
+
+        // ВОТ СЮДА ВСТАВЛЯЕШЬ LINQ КОД
+
+        // ================= LINQ =================
+
+        // GET: /Products/ByPrice
+        public IActionResult ByPrice(
+            decimal min = 0,
+            decimal max = 100000)
+        {
+            var products =
+                _repository.GetProductsByPriceRange(
+                    min,
+                    max);
+
+            ViewBag.MinPrice = min;
+
+            ViewBag.MaxPrice = max;
+
+            return View(products);
+        }
+
+        // GET: /Products/TopExpensive
+        public IActionResult TopExpensive(
+            int count = 5)
+        {
+            var products =
+                _repository.GetTopExpensiveProducts(count);
+
+            ViewBag.Count = count;
+
+            return View(products);
+        }
+
+        // GET: /Products/Search
+        public IActionResult Search(string term)
+        {
+            if (string.IsNullOrWhiteSpace(term))
+            {
+                return RedirectToAction(nameof(Index));
+            }
+
+            var products =
+                _repository.SearchProducts(term);
+
+            ViewBag.SearchTerm = term;
+
+            return View(products);
+        }
+
+        // GET: /Products/Statistics
+        public IActionResult Statistics()
+        {
+            var products = _repository.GetAll();
+
+            var stats =
+                new ProductsStatisticsViewModel
+                {
+                    TotalCount =
+                        _repository.GetTotalCount(),
+
+                    AveragePrice =
+                        _repository.GetAveragePrice(),
+
+                    InStockCount =
+                        _repository.GetInStock().Count(),
+
+                    PriceRange =
+                        _repository.GetPriceRange(),
+
+                    Categories = products
+                        .GroupBy(p => p.Category)
+                        .Select(g =>
+                            new CategoryStatViewModel
+                            {
+                                Category = g.Key,
+
+                                Count = g.Count(),
+
+                                AveragePrice =
+                                    g.Average(p => p.Price),
+
+                                MinPrice =
+                                    g.Min(p => p.Price),
+
+                                MaxPrice =
+                                    g.Max(p => p.Price)
+                            })
+                        .OrderBy(c => c.Category)
+                };
+
+            return View(stats);
+        }
+
+        // GET: /Products/GroupedByCategory
+        public IActionResult GroupedByCategory()
+        {
+            var products = _repository.GetAll();
+
+            return View(products);
+        }
+
+        // GET: /Products/Paginated
+        public IActionResult Paginated(
+            int page = 1,
+            int pageSize = 5)
+        {
+            var products =
+                _repository.GetProductsWithPagination(
+                    page,
+                    pageSize);
+
+            var totalPages =
+                _repository.GetTotalPages(pageSize);
+
+            ViewBag.CurrentPage = page;
+
+            ViewBag.TotalPages = totalPages;
+
+            ViewBag.HasPreviousPage = page > 1;
+
+            ViewBag.HasNextPage =
+                page < totalPages;
+
+            return View(products);
+        }
+
     }
 }

@@ -1,0 +1,11 @@
+﻿@using MvcLab1.Models
+@model IEnumerable<Car>
+
+<h1>Пагинация автомобилей</h1>
+
+@foreach (var item in Model)
+{
+    <p>
+        @item.Brand @item.Model
+    </p>
+}

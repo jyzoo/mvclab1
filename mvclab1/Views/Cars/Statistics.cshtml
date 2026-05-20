@@ -1,0 +1,17 @@
+﻿@using MvcLab1.Models
+@model CarsStatisticsViewModel
+
+<h1>Статистика автомобилей</h1>
+
+<p>
+    Средняя цена:
+    @Model.AveragePrice
+</p>
+
+@foreach (var brand in Model.Brands)
+{
+    <p>
+        @brand.Brand -
+        @brand.Count шт.
+    </p>
+}
